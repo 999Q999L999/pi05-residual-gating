@@ -2,10 +2,8 @@
 from pathlib import Path
 import csv
 
-root = Path(__file__).parent
+root = Path(__file__).resolve().parents[1]
 path = root / "results/seven_test.csv"
-if not path.exists():
-    path = root / "results/six_test.csv"
 with path.open(encoding="utf-8", newline="") as f:
     rows = list(csv.DictReader(f))
 tasks = "CoffeeSetupMug OpenDrawer CloseFridge TurnOnSinkFaucet PickPlaceCounterToCabinet".split()
@@ -19,3 +17,10 @@ for clip in (root / "media").glob("*.mp4"):
     task, episode = clip.stem.split("-")
     assert any((r["task"], r["episode"], r["dual1000"]) == (task, episode, "1") for r in rows)
 assert len(list((root / "media").glob("*.mp4"))) == 5
+with (root / "results/six_test.csv").open(encoding="utf-8", newline="") as f:
+    previous = list(csv.DictReader(f))
+assert len(previous) == 50
+assert all(all(new[k] == v for k, v in old.items()) for old, new in zip(previous, rows))
+wins = sum(r["dual1000"] > r["action_only_1000"] for r in rows)
+losses = sum(r["dual1000"] < r["action_only_1000"] for r in rows)
+print(f"Gated vs action-only LoRA: {wins} gains, {losses} losses, {50-wins-losses} ties")

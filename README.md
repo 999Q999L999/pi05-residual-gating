@@ -30,7 +30,7 @@ Each video replays a saved policy action sequence from the original simulation s
 
 ## Test results
 
-Each task column counts successes out of ten. Run `python scores.py` to audit the [episode records](results/six_test.csv) and check the video IDs. Python 3.10+ is sufficient for this step.
+Each task column counts successes out of ten. Run `python tools/scores.py` to audit the [seven-policy test panel](results/seven_test.csv) and check the video IDs. Python 3.10+ is sufficient for this step.
 
 |Policy|Mug|Drawer|Fridge|Faucet|Cabinet|Total|
 |---|---:|---:|---:|---:|---:|---:|
@@ -38,6 +38,7 @@ Each task column counts successes out of ten. Run `python scores.py` to audit th
 |Diffusion Policy|0|0|0|1|2|3/50 · 6%|
 |π0.5 base|2|3|2|6|4|17/50 · 34%|
 |π0.5 + dual-branch LoRA|0|1|0|4|2|7/50 · 14%|
+|π0.5 + action-only LoRA|0|4|0|2|2|8/50 · 16%|
 |**π0.5 + dual-noise residual gating**|2|6|1|6|5|**20/50 · 40%**|
 
 **Additional reference.** π0 achieved 4, 3, 2, 5 and 6 successes respectively, tying the adapted policy at 20/50. ACT used 500 training demonstrations with task IDs and an ImageNet-initialized ResNet-18. Diffusion Policy, π0 and the starting π0.5 used [RoboCasa Human300 checkpoints](https://robocasa.ai/docs/build/html/benchmarking/multitask_learning.html). Training histories and observation interfaces differ. The ACT result is specific to this implementation.
@@ -55,10 +56,20 @@ For an observation and a 50-step demonstration, freeze the reference policy and 
 
 Compute the gate separately for translation, rotation, gripper, base motion and mode in five-step windows. The first window uses w = 1, later windows use 0.25. The controller executes five actions before replanning. Agreement across noise draws can also occur for a biased demonstration.
 
-Only the action expert LoRA is updated. The deployed policy needs one network. The comparison with dual-branch LoRA also changes trainable parameters, padding masks and horizon weighting, so the difference cannot be attributed solely to the gate.
+Only the action expert LoRA is updated. The deployed policy needs one network. In the matched action-only comparison, the gated policy preserved all eight successful trials and gained twelve. Both used the same 40,000 training starts and step 1000 for testing. The objective also changes padding masks and horizon weighting, so the difference cannot be attributed solely to the gate.
 
 ## Experiment archive
 
-See [run notes](RUNS.md) for dependencies, selection rules and scripts. This repository includes experiment code and scores. Large weights, simulation assets and raw demonstrations are excluded.
+Start with [the gate](method/repeat_velocity.py), [training loop](training/train_final.py) and [evaluation protocol](evaluation/assess_final.py). See the [run notes](docs/RUNS.md) for setup and checkpoint selection.
+
+|Directory|Contents|
+|---|---|
+|[method](method) · [training](training)|Velocity targets, adapters and optimizers|
+|[data_prep](data_prep) · [simulation](simulation)|Demonstrations, state restoration and video replay|
+|[baselines](baselines) · [evaluation](evaluation)|Control policies, rollout verification and selection|
+|[reports](reports) · [tools](tools)|Aggregation, workspace preparation and score checks|
+|[results](results) · [media](media)|Episode-level records, previews and full replays|
+
+Large weights, simulation assets and raw demonstrations are excluded.
 
 Related work includes [ConSFT](https://arxiv.org/abs/2605.08879), [Residual Velocity Steering](https://arxiv.org/abs/2612.18383) and [Reshaping Action Flow](https://arxiv.org/abs/2612.19798).

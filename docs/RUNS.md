@@ -1,5 +1,18 @@
 # Run notes
 
+## Start here
+
+From the repository root, run `python tools/scores.py` to verify the published seven-policy CSV without a GPU. The earlier six-policy snapshot is retained to check that the original scores did not change.
+
+The source folders group scripts by purpose. The archived programs use sibling imports, generate auxiliary scripts and launch simulation subprocesses by filename. Before training or evaluation, stage the scripts together in a fresh directory. Run the remaining instructions from that directory.
+
+```bash
+python tools/prepare_workspace.py ../robocasa-run
+cd ../robocasa-run
+```
+
+For the action-only control, the validation counts at 1000 through 5000 steps were 5, 5, 4, 4 and 5 out of 25. The earliest tied trained checkpoint was selected. Its 50 test trials are recorded in the action_only_1000 column. After six_scores.py, run action_only_report.py to append this column from the raw experiment files.
+
 ## Test panel
 
 The [data snapshot](https://huggingface.co/datasets/huiwon/robocasa365/tree/d27162d8b7d006e997cb9de6b719bc5a055479fb) uses target/atomic. For each task, episodes 0–99 supply demonstrations, 390–394 select checkpoints, and 400–409 form the reported panel. Episode IDs are disjoint. Layout independence was not established. The task order is CoffeeSetupMug, OpenDrawer, CloseFridge, TurnOnSinkFaucet and PickPlaceCounterToCabinet.
