@@ -6,9 +6,19 @@ On five RoboCasa365 tasks the adapted policy completed **20 of 50 trials**, comp
 
 ## Watch the policy
 
-[![OpenDrawer episode 402 — left, wrist and right views](media/OpenDrawer-402.jpg)](media/OpenDrawer-402.mp4)
+The previews loop at **3× speed** and pause on the last frame. Select any preview for the **full-speed MP4**. Each shows the left, wrist and right cameras in sync.
 
-Select a task to open its MP4. Each video replays a saved policy action sequence from the original simulation state. The simulator reported success at the same step as in the closed-loop trial. These are selected successes recorded at 20 Hz. No expert actions were substituted.
+<p align="center">
+  <a href="media/OpenDrawer-402.mp4"><img src="media/OpenDrawer-402.gif" width="680" alt="Open a drawer, episode 402"></a>
+</p>
+
+| Place a mug under the dispenser | Close the refrigerator |
+|:---:|:---:|
+| [![Mug, episode 403](media/CoffeeSetupMug-403.gif)](media/CoffeeSetupMug-403.mp4) | [![Fridge, episode 405](media/CloseFridge-405.gif)](media/CloseFridge-405.mp4) |
+| **Turn on the faucet** | **Move an item into the cabinet** |
+| [![Faucet, episode 407](media/TurnOnSinkFaucet-407.gif)](media/TurnOnSinkFaucet-407.mp4) | [![Cabinet, episode 403](media/PickPlaceCounterToCabinet-403.gif)](media/PickPlaceCounterToCabinet-403.mp4) |
+
+Each video replays a saved policy action sequence from the original simulation state. The simulator reported success at the same step as in the closed-loop trial. These are selected successes recorded at 20 Hz. No expert actions were substituted.
 
 |Task|Episode|Steps|Duration|
 |---|---:|---:|---:|
