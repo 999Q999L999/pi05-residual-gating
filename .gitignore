@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env*
+env.sh
+*.msgpack
+*.pt
+*.ckpt
+*.safetensors
+tmp/
+data/
+fixed/
+finalrun/
+control_test/
+action_only/
+compare/
+showcase/
